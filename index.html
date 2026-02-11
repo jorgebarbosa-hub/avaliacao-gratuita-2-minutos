@@ -335,11 +335,19 @@ document.addEventListener("DOMContentLoaded", () => {
     msg.textContent = "A enviar…";
 
     try {
-      const res = await fetch(APPS_SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
+     await fetch(APPS_SCRIPT_URL, {
+  method: "POST",
+  mode: "no-cors",
+  headers: { "Content-Type": "text/plain;charset=utf-8" },
+  body: JSON.stringify(payload)
+});
+
+// Como "no-cors" não deixa ler resposta, assumimos sucesso e seguimos
+msg.className = "ok";
+msg.textContent = "✅ Pedido enviado! Vou abrir o WhatsApp.";
+window.open(WA_URL, "_blank");
+return;
+
 
       const txt = await res.text();
       let j=null; try { j=JSON.parse(txt); } catch {}
